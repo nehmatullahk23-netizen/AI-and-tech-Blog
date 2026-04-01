@@ -80,10 +80,11 @@ A production-ready full-stack tech blog with a neon dark UI, public blog pages, 
 
 ## Deployment Notes
 
-### Vercel
-- Frontend static build comes from `client/`.
-- API is served by `api/index.js` (serverless handler around Express app).
-- Required envs: `MONGO_URI` (and optionally `NODE_ENV`).
+### Vercel (single project)
+- `vercel.json` builds frontend via root `npm run build` and outputs `client/dist`.
+- API is served by `api/index.js` (serverless handler around Express app) at `/api/*`.
+- Required envs in Vercel Project Settings: `MONGO_URI` (and optionally `NODE_ENV`).
+- Optional: set `VITE_API_URL` only if API is hosted on a different domain. Leave empty for same-origin `/api` calls.
 
 ### Netlify + Hosted Backend
 - Deploy `client/` as static site (`npm run build`, publish `dist`).
